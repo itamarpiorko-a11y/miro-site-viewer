@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>צפייה באתר</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;grid-template-rows:auto minmax(0,1fr);background:#fff;color:#171a21;font:15px/1.4 system-ui,'Segoe UI',Arial,sans-serif}
+header{display:flex;align-items:center;gap:4px;height:44px;padding:0 8px;border-bottom:1px solid #d5d9e0;background:#f4f5f7}
+button,a.b{font:inherit;color:inherit;border:0;background:none;height:36px;min-width:36px;padding:0 9px;border-radius:6px;cursor:pointer;display:inline-grid;place-items:center;text-decoration:none;white-space:nowrap}
+button:hover:not(:disabled),a.b:hover{background:#e0e3e9}button:disabled{opacity:.35;cursor:default}:focus-visible{outline:2px solid #2447d8;outline-offset:-2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h1{flex:1;min-width:0;font-size:15px;font-weight:600;margin:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#src{border:1px solid #c3c8d2}#src.bk{background:#fff0c2;border-color:#d9b64a}
+main{position:relative;min-height:0}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+#msg{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:24px;background:#fff;z-index:2}#msg p{margin:0;max-width:44ch}#msg button{border:1px solid #c3c8d2;padding:0 16px}
+[hidden]{display:none!important}@media(max-width:480px){#src{font-size:13px;padding:0 6px}#re{display:none}}
+</style></head><body>
+<header>
+<button id="bk" title="אחורה" aria-label="אחורה"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<button id="fw" title="קדימה" aria-label="קדימה"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button id="hm" title="לדף הפתיחה" aria-label="לדף הפתיחה"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg></button>
+<button id="re" title="רענון" aria-label="רענון"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg></button>
+<h1 id="ti"></h1><button id="src" hidden></button>
+<a class="b" id="nt" target="_blank" rel="noopener" title="פתיחה בלשונית חדשה" aria-label="פתיחה בלשונית חדשה"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+<button id="fs" title="מסך מלא" aria-label="מסך מלא"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</header>
+<main><div id="msg" role="status"><p>טוען את האתר</p></div><iframe id="fr" title="האתר" allow="fullscreen; autoplay; xr-spatial-tracking; accelerometer; gyroscope"></iframe></main>
+<script type="module">
+// פרמטרים: u = כתובת האתר, t = כותרת, b = מזהה תיקיית הגיבוי, m=backup = להתחיל מהגיבוי
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);let fr=$('fr');
+let live=null;try{const u=new URL(q.get('u'));if(u.protocol==='https:'||(u.protocol==='blob:'&&u.origin===location.origin)||/^(localhost|127\.0\.0\.1)$/.test(u.hostname))live=u.href}catch{}
+const id=/^[\w-]+$/.test(q.get('b')||'')?q.get('b'):null,back=id?new URL(`backups/${id}/offline.html`,location).href:null;
+const hash=live?new URL(live).hash:'';let mode=q.get('m')==='backup'&&back?'backup':'live',stack=[],at=-1,last='';
+$('ti').textContent=q.get('t')||(live?new URL(live).hostname:'');document.title=$('ti').textContent||document.title;$('fs').hidden=!document.fullscreenEnabled;
+const say=(t,btn,fn)=>{const m=$('msg');m.hidden=!t;m.replaceChildren();if(!t)return;const p=document.createElement('p');p.textContent=t;m.append(p);if(btn){const b=document.createElement('button');b.textContent=btn;b.onclick=fn;m.append(b)}};
+const home=()=>mode==='backup'?back+hash:live;
+// כשהאתר יושב באותו דומיין (github.io של אותו משתמש) אפשר לעקוב אחרי הניווט ולהציע אחורה/קדימה
+const here=()=>{try{const h=fr.contentWindow.location.href;return h==='about:blank'?null:h}catch{return null}};
+const ui=()=>{const h=here();$('bk').hidden=$('fw').hidden=!h;$('bk').disabled=at<1;$('fw').disabled=at>=stack.length-1;$('src').hidden=!back||!live;$('src').textContent=mode==='backup'?'גיבוי':'אתר חי';$('src').title=mode==='backup'?'מוצג הגיבוי. לחיצה עוברת לאתר החי':'מוצג האתר החי. לחיצה עוברת לגיבוי';$('src').classList.toggle('bk',mode==='backup');$('nt').href=h||home();$('nt').hidden=(home()||'').startsWith('blob:')};
+setInterval(()=>{const h=here();if(h&&h!==last){last=h;if(stack[at]!==h){stack=stack.slice(0,at+1);stack.push(h);at=stack.length-1}}ui()},300);
+const step=d=>{const n=at+d;if(n<0||n>=stack.length)return;at=n;last=stack[n];fr.contentWindow.location.replace(stack[n]);ui()};
+const alive=async()=>{if(live.startsWith('blob:'))return true;const o=new URL(live).origin===location.origin,c=new AbortController,t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(live.split('#')[0],{mode:o?'same-origin':'no-cors',cache:'no-store',signal:c.signal});return o?r.ok:true}catch{return false}finally{clearTimeout(t)}};
+let run=0;
+async function load(){const n=++run;stack=[];at=-1;last='';
+  if(mode==='live'){say('טוען את האתר');if(!live)return say('חסרה כתובת אתר תקינה.');const ok=await alive();if(n!==run)return;if(!ok){if(back){mode='backup';return load()}return say('האתר לא זמין כרגע, ואין לו גיבוי כאן.','ניסיון נוסף',load)}}
+  else{say('טוען את הגיבוי. קובץ גדול עשוי לקחת כמה שניות');const r=await fetch(back,{method:'HEAD'}).catch(()=>null);if(n!==run)return;if(!r?.ok)return say('קובץ הגיבוי לא נמצא.',live?'לאתר החי':null,()=>{mode='live';load()})}
+  // מסגרת חדשה בכל טעינה, כדי לא לצבור היסטוריה בחלון של מירו
+  const f=fr.cloneNode();f.onload=()=>{if(n===run)say('')};f.src=home();fr.replaceWith(f);fr=f;ui()}
+$('bk').onclick=()=>step(-1);$('fw').onclick=()=>step(1);$('hm').onclick=load;$('re').onclick=()=>{try{if(here())return fr.contentWindow.location.reload()}catch{}load()};$('src').onclick=()=>{mode=mode==='live'?'backup':'live';load()};
+$('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+load();
+</script></body></html>

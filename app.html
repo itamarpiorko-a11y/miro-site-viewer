@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="he"><meta charset="utf-8"><title>אתרים בתוך מירו</title>
+<script src="https://miro.com/app/static/sdk/v2/miro.js"></script>
+<script type="module">
+// נקודת הכניסה של האפליקציה במירו (App URL). רצה ברקע ללא תצוגה.
+const base=new URL('.',location).href;
+miro.board.ui.on('icon:click',()=>miro.board.ui.openPanel({url:base+'index.html?miro=1'}));
+miro.board.ui.on('app_card:open',async({appCard})=>{const u=await appCard.getMetadata('view');if(u)await miro.board.ui.openModal({url:u,fullscreen:true})});
+</script></html>

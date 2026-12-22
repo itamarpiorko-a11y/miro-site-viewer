@@ -1,0 +1,22 @@
+name: עדכון גיבויים
+on:
+  workflow_dispatch:
+    inputs:
+      force: { description: לצלם מחדש גם אם האתר לא השתנה, type: boolean, default: false }
+  schedule: [{ cron: '17 3 1 * *' }]
+permissions: { contents: write }
+concurrency: backup
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install && npx playwright install --with-deps chromium && sudo apt-get install -y fonts-noto-core
+      - run: node tools/backup.mjs ${{ inputs.force && '--force' || '' }}
+        env: { GITHUB_TOKEN: '${{ github.token }}' }
+      - run: |
+          git config user.name backup-bot && git config user.email backup-bot@users.noreply.github.com
+          git add backups && (git diff --cached --quiet || (git commit -m "עדכון גיבויים" && git push))

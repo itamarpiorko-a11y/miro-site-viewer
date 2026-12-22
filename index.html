@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>אתרים בתוך מירו</title>
+<style>
+:root{--ink:#171a21;--sub:#59606e;--line:#d5d9e0;--ac:#2447d8;--soft:#f4f5f7}
+*{box-sizing:border-box;min-width:0}body{margin:0;color:var(--ink);background:#fff;font:15px/1.5 system-ui,'Segoe UI',Arial,sans-serif}
+.w{max-width:1080px;margin:auto;padding:28px 24px 60px}h1{font-size:28px;line-height:1.2;margin:0 0 6px}h2{font-size:19px;line-height:1.3;margin:0}h3{font-size:15px;margin:0 0 8px}p{margin:0}
+.lead{color:var(--sub);max-width:64ch;margin-bottom:22px}.miro .w{padding:4px 16px 40px}.miro h1{font-size:20px}.miro .lead{display:none}
+#list{display:grid;gap:18px}article{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+.miro article,.miro .cols{grid-template-columns:1fr!important}
+.ph{background:var(--soft);aspect-ratio:16/9;align-self:start;width:100%;object-fit:cover;object-position:top;display:block}.bd{padding:16px 18px 18px;display:grid;gap:14px;align-content:start}
+.sub{color:var(--sub);font-size:13.5px}.sub a{color:var(--ac)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.r{display:grid;gap:8px;align-content:start}
+button,.btn{font:inherit;font-weight:600;color:var(--ink);background:#fff;border:1px solid #aeb5c2;border-radius:7px;min-height:40px;padding:6px 13px;cursor:pointer;text-align:center;text-decoration:none;display:inline-grid;place-items:center}
+button:hover:not(:disabled),.btn:hover{background:var(--soft)}button.p{background:var(--ac);border-color:var(--ac);color:#fff}button.p:hover:not(:disabled){background:#1a36ad}button:disabled{opacity:.5;cursor:default}
+button.x{border:0;font-weight:400;color:var(--sub);text-decoration:underline;padding:0;min-height:28px;justify-self:start}
+:focus-visible{outline:3px solid #7d95ff;outline-offset:1px}label{font-size:13.5px;color:var(--sub);display:grid;gap:3px}
+select,input[type=text],input[type=url]{font:inherit;color:var(--ink);width:100%;min-height:40px;padding:6px 10px;border:1px solid #aeb5c2;border-radius:7px;background:#fff}
+#st{position:sticky;bottom:0;background:var(--ink);color:#fff;padding:11px 16px;display:flex;gap:12px;align-items:center}#st span{flex:1}#st.bad{background:#9c1f1f}#st button{min-height:32px;background:transparent;color:#fff;border-color:#ffffff80}#st progress{width:110px}
+details{border-top:1px solid var(--line);padding:14px 0;margin-top:22px}details+details{margin-top:0}summary{font-weight:600;cursor:pointer}details[open] summary{margin-bottom:12px}form{display:grid;gap:10px;max-width:520px}ol{margin:0;padding-inline-start:22px;max-width:72ch}li{margin:5px 0}code{background:var(--soft);padding:1px 5px;border-radius:4px;direction:ltr;unicode-bidi:embed;overflow-wrap:anywhere}
+[hidden]{display:none!important}@media(max-width:760px){article,.cols{grid-template-columns:1fr}.w{padding:18px 14px 50px}}
+</style></head><body>
+<div class="w"><h1>אתרים בתוך מירו</h1><p class="lead">מכאן מניחים אתר על לוח מירו כחלון שאפשר לשוטט בו, ומורידים או פורסים גיבוי שלו.</p>
+<div id="list"></div>
+<details><summary>הוספת אתר</summary><form id="add">
+<label>כתובת האתר<input type="url" name="url" required placeholder="https://user.github.io/site/" dir="ltr"></label>
+<label>שם לתצוגה<input type="text" name="title" required></label>
+<label>מאגר GitHub ציבורי, לצורך גיבוי (לא חובה)<input type="text" name="repo" pattern="[\w.\-]+/[\w.\-]+" placeholder="user/site" dir="ltr"></label>
+<button class="p">הוספה</button><p class="sub">האתר נשמר בדפדפן הזה בלבד. כדי שיופיע לכולם וייווצרו לו גם מסכים ו-PDF, מוסיפים אותו לקובץ <code>sites.json</code>.</p></form></details>
+<details><summary>פתיחת קובץ גיבוי מהמחשב</summary><p class="sub" style="margin-bottom:10px">קובץ HTML שהורד מכאן נפתח בחלון הצפייה, בלי להעלות אותו לשום מקום.</p><input type="file" id="file" accept=".html,text/html" aria-label="קובץ גיבוי"></details>
+<details id="how"><summary>איך מדביקים קוד iframe במירו</summary><ol><li>לוחצים כאן על "העתקת קוד iframe".</li><li>במירו פותחים את תפריט הכלים (+) שבסרגל הצד ומחפשים <b>iFrame code</b>.</li><li>מדביקים את הקוד ומאשרים.</li><li>אם מירו מציגה תמונה במקום האתר עצמו, לחיצה עליה פותחת את האתר בחלון בתוך הלוח.</li></ol></details></div>
+<div id="st" role="status" hidden><span></span><progress max="1" hidden></progress><button hidden>עצירה</button></div>
+<script type="module">
+import{bundle,fromGitHub,fetchExternal}from'./js/bundle.js';import*as M from'./js/miro.js';
+const inMiro=new URLSearchParams(location.search).has('miro'),base=new URL('.',location).href;document.body.classList.toggle('miro',inMiro);
+if(inMiro){await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://miro.com/app/static/sdk/v2/miro.js';s.onload=ok;s.onerror=no;document.head.append(s)}).catch(()=>say('החיבור למירו לא נטען. סגרו את החלונית ופתחו אותה שוב.',{bad:1}));document.getElementById('how').hidden=true}
+const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+const st=document.getElementById('st');let tm;
+function say(t,{bad,p,stop,keep}={}){clearTimeout(tm);const[s,g,b]=st.children;st.hidden=!t;s.textContent=t||'';st.classList.toggle('bad',!!bad);g.hidden=p==null;if(p!=null)g.value=p;b.hidden=!stop;b.onclick=stop||null;if(t&&!keep&&p==null)tm=setTimeout(()=>st.hidden=true,bad?12000:6000)}
+const err=e=>{console.error(e);say(e.message||'הפעולה נכשלה',{bad:!e.stopped})};
+const store={get(){try{return JSON.parse(localStorage.getItem('sites')||'[]')}catch{return[]}},set(v){try{localStorage.setItem('sites',JSON.stringify(v))}catch{}}};
+const viewUrl=(s,hash,mode)=>{const u=new URL(s.url);if(hash)u.hash=hash;const q=new URLSearchParams({u:u.href,t:s.title});if(s.tour_)q.set('b',s.id);if(mode)q.set('m',mode);return base+'view.html?'+q};
+const show=u=>inMiro?M.openModal(u):open(u,'_blank','noopener');
+const attr=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch{const a=el('textarea',{value:t});document.body.append(a);a.select();document.execCommand('copy');a.remove()}}
+const save=(blob,name)=>{const a=el('a',{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+const busy=(b,fn)=>async()=>{b.disabled=true;try{await fn()}catch(e){err(e)}finally{b.disabled=false}};
+const B=(t,fn,c='')=>{const b=el('button',{type:'button',textContent:t,className:c});b.onclick=busy(b,fn);return b};
+const heDate=d=>new Date(d).toLocaleDateString('he-IL');
+
+function card(s){const T=s.tour_,dir=`${base}backups/${s.id}/`,poster=T?dir+T.pages[0].img:'';
+  const start=el('select',{},el('option',{value:'',textContent:'דף הפתיחה'}));let og=null;
+  T?.pages.forEach(p=>{if(!p.hash)return;if(og?.label!==p.group){og=el('optgroup',{label:p.group});start.append(og)}og.append(el('option',{value:p.hash,textContent:p.title}))});
+  const pick=()=>T?.pages.find(p=>p.hash===start.value&&start.value),url=()=>viewUrl(s,start.value),name=()=>pick()?`${pick().title} | ${s.title}`:s.title;
+  const live=el('div',{className:'r'},el('h3',{textContent:'שיטוט חי'}));if(start.length>1)live.append(el('label',{},'להתחיל מ',start));
+  if(inMiro)live.append(B('הנחת חלון על הלוח',async()=>{const r=await M.placeWindow({title:name(),url:url(),poster:pick()?dir+pick().img:poster});await M.notify(r==='embed'?'החלון הונח על הלוח':'הונח כרטיס שפותח את האתר')},'p'),B('פתיחה במסך מלא',()=>show(url())));
+  else live.append(B('העתקת קוד iframe',async()=>{await copy(`<iframe src="${attr(url())}" width="1280" height="800" frameborder="0" allow="fullscreen; autoplay" allowfullscreen></iframe>`);say('הקוד הועתק. מדביקים אותו במירו דרך iFrame code')},'p'),B('צפייה באתר',()=>show(url())));
+  const bk=el('div',{className:'r'},el('h3',{textContent:'גיבוי'}));
+  if(T&&inMiro){const gs=[...new Set(T.pages.map(p=>p.group))],g=el('select',{},el('option',{value:'*',textContent:`כל המסכים (${T.pages.length})`}),...gs.map(x=>el('option',{value:x,textContent:`${x} (${T.pages.filter(p=>p.group===x).length})`})));if(gs.length>1)bk.append(el('label',{},'מה לפרוס',g));
+    bk.append(B('פריסת הגיבוי על הלוח',async()=>{let stop=false;const pages=T.pages.filter(p=>g.value==='*'||p.group===g.value);
+      const local=/^(localhost|127)/.test(location.hostname);const imgUrl=async p=>{if(!local)return dir+p.img;const b=await(await fetch(dir+p.img)).blob();return new Promise(r=>{const f=new FileReader;f.onload=()=>r(f.result);f.readAsDataURL(b)})};
+      say('מתחיל לפרוס',{p:0,stop:()=>stop=true});await M.placeTour({title:s.title,pages,imgUrl,cancelled:()=>stop,onProgress:(p,t)=>say(t+'. השאירו את החלונית פתוחה',{p,stop:()=>stop=true})});say('הגיבוי נפרס על הלוח')},'p'))}
+  if(s.repo)bk.append(B('יצירת קובץ אופליין עדכני',async()=>{const log=t=>say(t,{keep:1});log('קורא את המאגר מ-GitHub');const{files,sha}=await fromGitHub(s.repo,{log});log('אורז לקובץ אחד');const d=new Date().toISOString().slice(0,10);const{html,warnings}=await bundle({files,entry:s.entry||'index.html',siteUrl:s.url,title:s.title,sha:sha.slice(0,7),date:d,fetchExt:fetchExternal,log});
+    save(new Blob([html],{type:'text/html'}),`${s.id}-offline-${d}.html`);if(warnings.length){console.warn(warnings);say(`הקובץ ירד, עם ${warnings.length} הערות: ${warnings[0]}`,{bad:1})}else say(`הקובץ ירד (${(html.length/1e6).toFixed(1)}MB)`)}));
+  if(T){bk.append(el('a',{className:'btn',href:dir+'tour.pdf',download:s.id+'.pdf',textContent:'הורדת PDF להעלאה למירו'}));bk.append(B('צפייה בגיבוי השמור',()=>show(viewUrl(s,start.value,'backup'))),el('p',{className:'sub',textContent:`${T.pages.length} מסכים, גיבוי מ-${heDate(T.date)}`}))}
+  if(!s.repo&&!T)bk.append(el('p',{className:'sub',textContent:'לא הוגדר מאגר, ולכן אין גיבוי לאתר הזה.'}));
+  const bd=el('div',{className:'bd'},el('div',{},el('h2',{textContent:s.title}),el('p',{className:'sub'},el('a',{href:s.url,target:'_blank',rel:'noopener',textContent:new URL(s.url).host+new URL(s.url).pathname,dir:'ltr'}))),el('div',{className:'cols'},live,bk));
+  if(s.own)bd.append(B('הסרה מהרשימה',()=>{store.set(store.get().filter(x=>x.id!==s.id));draw()},'x'));
+  return el('article',{},poster?el('img',{className:'ph',src:poster,alt:'צילום מסך של '+s.title,loading:'lazy'}):el('div',{className:'ph'}),bd)}
+let shared=[];
+async function draw(){document.getElementById('list').replaceChildren(...[...shared,...store.get().map(s=>({...s,own:1}))].map(card))}
+try{shared=await(await fetch('sites.json',{cache:'no-cache'})).json();await Promise.all(shared.map(async s=>{s.tour_=await fetch(`backups/${s.id}/tour.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)}))}catch(e){err(Error('רשימת האתרים לא נטענה. הממשק צריך לרוץ משרת (GitHub Pages), ולא מפתיחה ישירה של הקובץ.'))}
+draw();
+document.getElementById('add').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));if(!f.url.startsWith('https://'))return say('הכתובת חייבת להתחיל ב-https',{bad:1});store.set([...store.get(),{id:'my-'+Date.now().toString(36),...f}]);e.target.reset();draw();say('האתר נוסף')};
+document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(new Blob([f],{type:'text/html'}));const v=base+'view.html?'+new URLSearchParams({u,t:f.name});inMiro?M.openModal(v):open(v,'_blank')};
+</script></body></html>

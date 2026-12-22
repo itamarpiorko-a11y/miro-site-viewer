@@ -1,0 +1,1 @@
+{"private":true,"type":"module","scripts":{"backup":"node tools/backup.mjs"},"dependencies":{"playwright":"^1.49.0"}}

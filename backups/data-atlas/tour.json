@@ -1,0 +1,1001 @@
+{
+ "id": "data-atlas",
+ "title": "אטלס הייצוגים החזותיים של דאטה",
+ "url": "https://itamarpiorko-a11y.github.io/data-atlas/",
+ "sha": "d36cf09110c757a17ab29d676e8ea783fcc8166c",
+ "date": "2026-12-22",
+ "width": 1600,
+ "height": 900,
+ "pages": [
+  {
+   "title": "שער",
+   "group": "פתיחה",
+   "img": "img/001.jpg",
+   "hash": ""
+  },
+  {
+   "title": "כל הדימויים",
+   "group": "פתיחה",
+   "img": "img/002.jpg",
+   "hash": "index"
+  },
+  {
+   "title": "אק״ג: הלב ככתב",
+   "group": "רושמים",
+   "img": "img/003.jpg",
+   "hash": "ecg"
+  },
+  {
+   "title": "ספקטרוגרמה",
+   "group": "רושמים",
+   "img": "img/004.jpg",
+   "hash": "spectrogram"
+  },
+  {
+   "title": "תרשים Skew-T",
+   "group": "רושמים",
+   "img": "img/005.jpg",
+   "hash": "skewt"
+  },
+  {
+   "title": "טבעות עצים: לוח שנה בתוך גזע",
+   "group": "רושמים",
+   "img": "img/006.jpg",
+   "hash": "treering"
+  },
+  {
+   "title": "צילום סיום: תמונה שהרוחב שלה הוא זמן",
+   "group": "רושמים",
+   "img": "img/007.jpg",
+   "hash": "photofinish"
+  },
+  {
+   "title": "רשומה סיסמית",
+   "group": "רושמים",
+   "img": "img/008.jpg",
+   "hash": "shot"
+  },
+  {
+   "title": "סונאר צד: מפל אקוסטי",
+   "group": "רושמים",
+   "img": "img/009.jpg",
+   "hash": "sidescan"
+  },
+  {
+   "title": "סונאר הדמיה: מצלמה של קול",
+   "group": "רושמים",
+   "img": "img/010.jpg",
+   "hash": "fls"
+  },
+  {
+   "title": "מכ״ם דופלר: הקרס של הטורנדו",
+   "group": "רושמים",
+   "img": "img/011.jpg",
+   "hash": "doppler"
+  },
+  {
+   "title": "אינטרפרוגרמה: טבעות של עיוות",
+   "group": "רושמים",
+   "img": "img/012.jpg",
+   "hash": "insar"
+  },
+  {
+   "title": "קובייה היפר־ספקטרלית",
+   "group": "רושמים",
+   "img": "img/013.jpg",
+   "hash": "hyper"
+  },
+  {
+   "title": "מכ״ם חודר קרקע",
+   "group": "רושמים",
+   "img": "img/014.jpg",
+   "hash": "gpr"
+  },
+  {
+   "title": "רובוט שמצייר מפה",
+   "group": "רושמים",
+   "img": "img/015.jpg",
+   "hash": "slam"
+  },
+  {
+   "title": "פוטוגרמטריה: תלת־ממד מתצלומים",
+   "group": "רושמים",
+   "img": "img/016.jpg",
+   "hash": "photogram"
+  },
+  {
+   "title": "ענן נקודות",
+   "group": "רושמים",
+   "img": "img/017.jpg",
+   "hash": "lidar"
+  },
+  {
+   "title": "דימות נפחי",
+   "group": "רושמים",
+   "img": "img/018.jpg",
+   "hash": "mri"
+  },
+  {
+   "title": "מפת פעילות על קליפת המוח",
+   "group": "רושמים",
+   "img": "img/019.jpg",
+   "hash": "brain"
+  },
+  {
+   "title": "גל כבידה: הציוץ",
+   "group": "רושמים",
+   "img": "img/020.jpg",
+   "hash": "gwave"
+  },
+  {
+   "title": "מפת קרינת הרקע הקוסמית",
+   "group": "רושמים",
+   "img": "img/021.jpg",
+   "hash": "cmb"
+  },
+  {
+   "title": "תמונה כמטריצה",
+   "group": "רושמים",
+   "img": "img/022.jpg",
+   "hash": "pixels"
+  },
+  {
+   "title": "צילום רנטגן של קובץ",
+   "group": "רושמים",
+   "img": "img/023.jpg",
+   "hash": "bytes"
+  },
+  {
+   "title": "מפת בולטות",
+   "group": "רושמים",
+   "img": "img/024.jpg",
+   "hash": "saliency"
+  },
+  {
+   "title": "כרונופוטוגרפיה",
+   "group": "רושמים",
+   "img": "img/025.jpg",
+   "hash": "muybridge"
+  },
+  {
+   "title": "לוח פויטינגר",
+   "group": "ממקמים",
+   "img": "img/026.jpg",
+   "hash": "peutinger"
+  },
+  {
+   "title": "רשת הריבועים של סין",
+   "group": "ממקמים",
+   "img": "img/027.jpg",
+   "hash": "yujitu"
+  },
+  {
+   "title": "איפה למעלה?",
+   "group": "ממקמים",
+   "img": "img/028.jpg",
+   "hash": "maporient"
+  },
+  {
+   "title": "אותם כוכבים, שמיים אחרים",
+   "group": "ממקמים",
+   "img": "img/029.jpg",
+   "hash": "skies"
+  },
+  {
+   "title": "מפת מקלות: גלים במקום חופים",
+   "group": "ממקמים",
+   "img": "img/030.jpg",
+   "hash": "stickchart"
+  },
+  {
+   "title": "מצפן כוכבים: ניווט בלי מכשיר",
+   "group": "ממקמים",
+   "img": "img/031.jpg",
+   "hash": "starcompass"
+  },
+  {
+   "title": "קווי שווה־ערך",
+   "group": "ממקמים",
+   "img": "img/032.jpg",
+   "hash": "halley"
+  },
+  {
+   "title": "מפת הנקודות",
+   "group": "ממקמים",
+   "img": "img/033.jpg",
+   "hash": "snow"
+  },
+  {
+   "title": "גלובוס נתונים",
+   "group": "ממקמים",
+   "img": "img/034.jpg",
+   "hash": "quakes"
+  },
+  {
+   "title": "מפת קרקעית ים ממדידות סונאר",
+   "group": "ממקמים",
+   "img": "img/035.jpg",
+   "hash": "sounding"
+  },
+  {
+   "title": "פני שטח ותבליט",
+   "group": "ממקמים",
+   "img": "img/036.jpg",
+   "hash": "terrain"
+  },
+  {
+   "title": "גאואיד: \"תפוח האדמה\"",
+   "group": "ממקמים",
+   "img": "img/037.jpg",
+   "hash": "geoid"
+  },
+  {
+   "title": "שדה זרימה",
+   "group": "ממקמים",
+   "img": "img/038.jpg",
+   "hash": "wind"
+  },
+  {
+   "title": "שדה מהירות של קרחון",
+   "group": "ממקמים",
+   "img": "img/039.jpg",
+   "hash": "icevel"
+  },
+  {
+   "title": "מפת חצים של תנועת יבשה",
+   "group": "ממקמים",
+   "img": "img/040.jpg",
+   "hash": "gpsvel"
+  },
+  {
+   "title": "מפת זמן נסיעה",
+   "group": "ממקמים",
+   "img": "img/041.jpg",
+   "hash": "isochrone"
+  },
+  {
+   "title": "מפת מזג האוויר",
+   "group": "ממקמים",
+   "img": "img/042.jpg",
+   "hash": "galton"
+  },
+  {
+   "title": "מפת היקום: פרוסת גלקסיות",
+   "group": "ממקמים",
+   "img": "img/043.jpg",
+   "hash": "cosmicweb"
+  },
+  {
+   "title": "איזוביסט: מה רואים מכאן",
+   "group": "ממקמים",
+   "img": "img/044.jpg",
+   "hash": "isovist"
+  },
+  {
+   "title": "גאומטריה תיאורית",
+   "group": "מטילים וחותכים",
+   "img": "img/045.jpg",
+   "hash": "monge"
+  },
+  {
+   "title": "תוכנית, חתך, חזית ואיזומטריה",
+   "group": "מטילים וחותכים",
+   "img": "img/046.jpg",
+   "hash": "archdraw"
+  },
+  {
+   "title": "מודל מידע בניין (BIM)",
+   "group": "מטילים וחותכים",
+   "img": "img/047.jpg",
+   "hash": "bim"
+  },
+  {
+   "title": "פריסות של פאונים",
+   "group": "מטילים וחותכים",
+   "img": "img/048.jpg",
+   "hash": "nets"
+  },
+  {
+   "title": "מפת העולם שמרכזה מכה",
+   "group": "מטילים וחותכים",
+   "img": "img/049.jpg",
+   "hash": "qibla"
+  },
+  {
+   "title": "היטלי מפה",
+   "group": "מטילים וחותכים",
+   "img": "img/050.jpg",
+   "hash": "projections"
+  },
+  {
+   "title": "אסטרולב",
+   "group": "מטילים וחותכים",
+   "img": "img/051.jpg",
+   "hash": "astrolabe"
+  },
+  {
+   "title": "בניין שהוא תרשים: ג׳נטר מנטר",
+   "group": "מטילים וחותכים",
+   "img": "img/052.jpg",
+   "hash": "jantar"
+  },
+  {
+   "title": "מסלול השמש וצל",
+   "group": "מטילים וחותכים",
+   "img": "img/053.jpg",
+   "hash": "sunpath"
+  },
+  {
+   "title": "צל של הממד הרביעי",
+   "group": "מטילים וחותכים",
+   "img": "img/054.jpg",
+   "hash": "tesseract"
+  },
+  {
+   "title": "משטח נשלט (NURBS)",
+   "group": "מטילים וחותכים",
+   "img": "img/055.jpg",
+   "hash": "nurbs"
+  },
+  {
+   "title": "רשת מצולעים",
+   "group": "מטילים וחותכים",
+   "img": "img/056.jpg",
+   "hash": "mesh"
+  },
+  {
+   "title": "הורדת ממדים",
+   "group": "מטילים וחותכים",
+   "img": "img/057.jpg",
+   "hash": "tsne"
+  },
+  {
+   "title": "מרחב המילים",
+   "group": "מטילים וחותכים",
+   "img": "img/058.jpg",
+   "hash": "embedding"
+  },
+  {
+   "title": "Gaussian Splatting",
+   "group": "מטילים וחותכים",
+   "img": "img/059.jpg",
+   "hash": "splat"
+  },
+  {
+   "title": "מודל מולקולרי",
+   "group": "מטילים וחותכים",
+   "img": "img/060.jpg",
+   "hash": "dna"
+  },
+  {
+   "title": "הגרף הסטטיסטי הראשון",
+   "group": "משווים כמויות",
+   "img": "img/061.jpg",
+   "hash": "langren"
+  },
+  {
+   "title": "תרשים העמודות הראשון",
+   "group": "משווים כמויות",
+   "img": "img/062.jpg",
+   "hash": "buache"
+  },
+  {
+   "title": "גרף הקו",
+   "group": "משווים כמויות",
+   "img": "img/063.jpg",
+   "hash": "playfair"
+  },
+  {
+   "title": "תרשים העוגה",
+   "group": "משווים כמויות",
+   "img": "img/064.jpg",
+   "hash": "pie"
+  },
+  {
+   "title": "מפת גוונים",
+   "group": "משווים כמויות",
+   "img": "img/065.jpg",
+   "hash": "guerry"
+  },
+  {
+   "title": "תרשים השושנה",
+   "group": "משווים כמויות",
+   "img": "img/066.jpg",
+   "hash": "nightingale"
+  },
+  {
+   "title": "פסיפס וריבוע מתחלק",
+   "group": "משווים כמויות",
+   "img": "img/067.jpg",
+   "hash": "walker"
+  },
+  {
+   "title": "הסטריאוגרמה",
+   "group": "משווים כמויות",
+   "img": "img/068.jpg",
+   "hash": "perozzo"
+  },
+  {
+   "title": "האלבומים הגרפיים",
+   "group": "משווים כמויות",
+   "img": "img/069.jpg",
+   "hash": "album"
+  },
+  {
+   "title": "דיוקנאות הנתונים",
+   "group": "משווים כמויות",
+   "img": "img/070.jpg",
+   "hash": "dubois"
+  },
+  {
+   "title": "פרצופי צ׳רנוף",
+   "group": "משווים כמויות",
+   "img": "img/071.jpg",
+   "hash": "chernoff"
+  },
+  {
+   "title": "תרשים הפיזור, והדינוזאור",
+   "group": "משווים כמויות",
+   "img": "img/072.jpg",
+   "hash": "scatter"
+  },
+  {
+   "title": "חמישה פרצופים של התפלגות",
+   "group": "משווים כמויות",
+   "img": "img/073.jpg",
+   "hash": "distribution"
+  },
+  {
+   "title": "תרשים פסיפס",
+   "group": "משווים כמויות",
+   "img": "img/074.jpg",
+   "hash": "mosaic"
+  },
+  {
+   "title": "קואורדינטות מקבילות",
+   "group": "משווים כמויות",
+   "img": "img/075.jpg",
+   "hash": "parallel"
+  },
+  {
+   "title": "בועות מונפשות",
+   "group": "משווים כמויות",
+   "img": "img/076.jpg",
+   "hash": "gapminder"
+  },
+  {
+   "title": "דיאגרמת הרצשפרונג־ראסל",
+   "group": "משווים כמויות",
+   "img": "img/077.jpg",
+   "hash": "hr"
+  },
+  {
+   "title": "תרשים פסיכרומטרי",
+   "group": "משווים כמויות",
+   "img": "img/078.jpg",
+   "hash": "psychro"
+  },
+  {
+   "title": "נומוגרמה",
+   "group": "משווים כמויות",
+   "img": "img/079.jpg",
+   "hash": "abaque"
+  },
+  {
+   "title": "שושנת רוחות",
+   "group": "משווים כמויות",
+   "img": "img/080.jpg",
+   "hash": "windrose"
+  },
+  {
+   "title": "סולם לוגריתמי",
+   "group": "משווים כמויות",
+   "img": "img/081.jpg",
+   "hash": "compute"
+  },
+  {
+   "title": "מטריצת בלבול",
+   "group": "משווים כמויות",
+   "img": "img/082.jpg",
+   "hash": "confusion"
+  },
+  {
+   "title": "גבול החלטה",
+   "group": "משווים כמויות",
+   "img": "img/083.jpg",
+   "hash": "boundary"
+  },
+  {
+   "title": "נוף ההפסד",
+   "group": "משווים כמויות",
+   "img": "img/084.jpg",
+   "hash": "loss"
+  },
+  {
+   "title": "הטבלה המחזורית",
+   "group": "משווים כמויות",
+   "img": "img/085.jpg",
+   "hash": "periodic"
+  },
+  {
+   "title": "איך מציירים \"לא יודעים\"",
+   "group": "משווים כמויות",
+   "img": "img/086.jpg",
+   "hash": "uncertainty"
+  },
+  {
+   "title": "אותם קולות, מפה אחרת",
+   "group": "משווים כמויות",
+   "img": "img/087.jpg",
+   "hash": "gerry"
+  },
+  {
+   "title": "ארגז הכלים: מניפולציות",
+   "group": "משווים כמויות",
+   "img": "img/088.jpg",
+   "hash": "operations"
+  },
+  {
+   "title": "סולם הזמן הגאולוגי",
+   "group": "פורשים זמן",
+   "img": "img/089.jpg",
+   "hash": "geotime"
+  },
+  {
+   "title": "ציר הזמן",
+   "group": "פורשים זמן",
+   "img": "img/090.jpg",
+   "hash": "priestley"
+  },
+  {
+   "title": "אלה תולדות: שושלת כציר וכעץ",
+   "group": "פורשים זמן",
+   "img": "img/091.jpg",
+   "hash": "toledot"
+  },
+  {
+   "title": "מניין החורפים",
+   "group": "פורשים זמן",
+   "img": "img/092.jpg",
+   "hash": "wintercount"
+  },
+  {
+   "title": "ארבעה לוחות, שמיים אחדים",
+   "group": "פורשים זמן",
+   "img": "img/093.jpg",
+   "hash": "calendars"
+  },
+  {
+   "title": "גלגלי הלוח של המאיה",
+   "group": "פורשים זמן",
+   "img": "img/094.jpg",
+   "hash": "mayacal"
+  },
+  {
+   "title": "שעה שמתארכת בקיץ",
+   "group": "פורשים זמן",
+   "img": "img/095.jpg",
+   "hash": "seasonhours"
+  },
+  {
+   "title": "זמן כמעגל: טאלה, פעמון וגונג",
+   "group": "פורשים זמן",
+   "img": "img/096.jpg",
+   "hash": "rhythm"
+  },
+  {
+   "title": "צורות של אורם",
+   "group": "פורשים זמן",
+   "img": "img/097.jpg",
+   "hash": "oresme"
+  },
+  {
+   "title": "לוח זמנים גרפי",
+   "group": "פורשים זמן",
+   "img": "img/098.jpg",
+   "hash": "trains"
+  },
+  {
+   "title": "תרשים גאנט",
+   "group": "פורשים זמן",
+   "img": "img/099.jpg",
+   "hash": "gantt"
+  },
+  {
+   "title": "קוביית מרחב־זמן",
+   "group": "פורשים זמן",
+   "img": "img/100.jpg",
+   "hash": "timecube"
+  },
+  {
+   "title": "המצעד של נפוליאון",
+   "group": "פורשים זמן",
+   "img": "img/101.jpg",
+   "hash": "minard"
+  },
+  {
+   "title": "לוח שנה כמפת חום",
+   "group": "פורשים זמן",
+   "img": "img/102.jpg",
+   "hash": "births"
+  },
+  {
+   "title": "גרף נחל",
+   "group": "פורשים זמן",
+   "img": "img/103.jpg",
+   "hash": "stream"
+  },
+  {
+   "title": "אקטוגרמה: השעון שבגוף",
+   "group": "פורשים זמן",
+   "img": "img/104.jpg",
+   "hash": "actogram"
+  },
+  {
+   "title": "פסי התחממות וספירלה",
+   "group": "פורשים זמן",
+   "img": "img/105.jpg",
+   "hash": "warming"
+  },
+  {
+   "title": "דיאגרמת הובמולר",
+   "group": "פורשים זמן",
+   "img": "img/106.jpg",
+   "hash": "hovmoller"
+  },
+  {
+   "title": "תרשים \"צלע חזיר\"",
+   "group": "פורשים זמן",
+   "img": "img/107.jpg",
+   "hash": "porkchop"
+  },
+  {
+   "title": "עקומת אור מקופלת",
+   "group": "פורשים זמן",
+   "img": "img/108.jpg",
+   "hash": "transit"
+  },
+  {
+   "title": "נרות יפניים",
+   "group": "פורשים זמן",
+   "img": "img/109.jpg",
+   "hash": "candles"
+  },
+  {
+   "title": "תרשים תזמון",
+   "group": "פורשים זמן",
+   "img": "img/110.jpg",
+   "hash": "timing"
+  },
+  {
+   "title": "מפל טעינה",
+   "group": "פורשים זמן",
+   "img": "img/111.jpg",
+   "hash": "waterfall"
+  },
+  {
+   "title": "תרשים רצף",
+   "group": "פורשים זמן",
+   "img": "img/112.jpg",
+   "hash": "sequence"
+  },
+  {
+   "title": "עקומות למידה",
+   "group": "פורשים זמן",
+   "img": "img/113.jpg",
+   "hash": "curves"
+  },
+  {
+   "title": "לשמוע גרף",
+   "group": "פורשים זמן",
+   "img": "img/114.jpg",
+   "hash": "sonify"
+  },
+  {
+   "title": "חרוט האור: מי נמצא בעתיד שלי",
+   "group": "פורשים זמן",
+   "img": "img/115.jpg",
+   "hash": "lightcone"
+  },
+  {
+   "title": "תיארוך פחמן: מדידה שאינה תאריך",
+   "group": "פורשים זמן",
+   "img": "img/116.jpg",
+   "hash": "radiocarbon"
+  },
+  {
+   "title": "עץ החיים",
+   "group": "מקשרים",
+   "img": "img/117.jpg",
+   "hash": "phylo"
+  },
+  {
+   "title": "מטריצת האריס",
+   "group": "מקשרים",
+   "img": "img/118.jpg",
+   "hash": "harris"
+  },
+  {
+   "title": "ארבע צורות לעץ",
+   "group": "מקשרים",
+   "img": "img/119.jpg",
+   "hash": "hierarchy"
+  },
+  {
+   "title": "עץ תחביר",
+   "group": "מקשרים",
+   "img": "img/120.jpg",
+   "hash": "ast"
+  },
+  {
+   "title": "גרף להבות",
+   "group": "מקשרים",
+   "img": "img/121.jpg",
+   "hash": "flame"
+  },
+  {
+   "title": "מפת זרימה, לפני ואחרי",
+   "group": "מקשרים",
+   "img": "img/122.jpg",
+   "hash": "cotton"
+  },
+  {
+   "title": "תרשים סנקי",
+   "group": "מקשרים",
+   "img": "img/123.jpg",
+   "hash": "sankey"
+  },
+  {
+   "title": "דף גמרא: שיחה של אלף שנה",
+   "group": "מקשרים",
+   "img": "img/124.jpg",
+   "hash": "talmud"
+  },
+  {
+   "title": "תרשים קשתות",
+   "group": "מקשרים",
+   "img": "img/125.jpg",
+   "hash": "arcs"
+  },
+  {
+   "title": "פיזור מילים בטקסט",
+   "group": "מקשרים",
+   "img": "img/126.jpg",
+   "hash": "tanakh"
+  },
+  {
+   "title": "רשת דמויות",
+   "group": "מקשרים",
+   "img": "img/127.jpg",
+   "hash": "hamlet"
+  },
+  {
+   "title": "רל״א שערים",
+   "group": "מקשרים",
+   "img": "img/128.jpg",
+   "hash": "gates"
+  },
+  {
+   "title": "קונקטום: רשת ומטריצה",
+   "group": "מקשרים",
+   "img": "img/129.jpg",
+   "hash": "worm"
+  },
+  {
+   "title": "אגד קשרים היררכי",
+   "group": "מקשרים",
+   "img": "img/130.jpg",
+   "hash": "bundling"
+  },
+  {
+   "title": "מפת מטרו: לוותר על המרחק",
+   "group": "מקשרים",
+   "img": "img/131.jpg",
+   "hash": "metro"
+  },
+  {
+   "title": "תרשים ישויות וקשרים",
+   "group": "מקשרים",
+   "img": "img/132.jpg",
+   "hash": "erd"
+  },
+  {
+   "title": "תרשים זרימה",
+   "group": "מקשרים",
+   "img": "img/133.jpg",
+   "hash": "flowchart"
+  },
+  {
+   "title": "מכונת מצבים",
+   "group": "מקשרים",
+   "img": "img/134.jpg",
+   "hash": "fsm"
+  },
+  {
+   "title": "תרשים שערים לוגיים",
+   "group": "מקשרים",
+   "img": "img/135.jpg",
+   "hash": "logic"
+  },
+  {
+   "title": "עץ גיבוב",
+   "group": "מקשרים",
+   "img": "img/136.jpg",
+   "hash": "merkle"
+  },
+  {
+   "title": "היסטוריה של קוד",
+   "group": "מקשרים",
+   "img": "img/137.jpg",
+   "hash": "gitgraph"
+  },
+  {
+   "title": "מפת קשב",
+   "group": "מקשרים",
+   "img": "img/138.jpg",
+   "hash": "attention"
+  },
+  {
+   "title": "תרשים ארכיטקטורה של מודל",
+   "group": "מקשרים",
+   "img": "img/139.jpg",
+   "hash": "architecture"
+  },
+  {
+   "title": "גרף ייחוס",
+   "group": "מקשרים",
+   "img": "img/140.jpg",
+   "hash": "circuit"
+  },
+  {
+   "title": "רשת עצבית בפעולה",
+   "group": "מקשרים",
+   "img": "img/141.jpg",
+   "hash": "neuralnet"
+  },
+  {
+   "title": "קיפו",
+   "group": "מצפינים",
+   "img": "img/142.jpg",
+   "hash": "khipu"
+  },
+  {
+   "title": "לוקסה: לוח זיכרון לאצבעות",
+   "group": "מצפינים",
+   "img": "img/143.jpg",
+   "hash": "lukasa"
+  },
+  {
+   "title": "שבע דרכים לכתוב מספר",
+   "group": "מצפינים",
+   "img": "img/144.jpg",
+   "hash": "numerals"
+  },
+  {
+   "title": "סימנים של שש שורות, ושמונה",
+   "group": "מצפינים",
+   "img": "img/145.jpg",
+   "hash": "hexagrams"
+  },
+  {
+   "title": "גנג׳י־קו: תרשימי ריח",
+   "group": "מצפינים",
+   "img": "img/146.jpg",
+   "hash": "genjiko"
+  },
+  {
+   "title": "סונה וקולאם: קו אחד סביב הנקודות",
+   "group": "מצפינים",
+   "img": "img/147.jpg",
+   "hash": "sona"
+  },
+  {
+   "title": "רשת נסתרת: עיטור גאומטרי אסלאמי",
+   "group": "מצפינים",
+   "img": "img/148.jpg",
+   "hash": "girih"
+  },
+  {
+   "title": "כרטיס ניקוב",
+   "group": "מצפינים",
+   "img": "img/149.jpg",
+   "hash": "punch"
+  },
+  {
+   "title": "גליל פסנתר",
+   "group": "מצפינים",
+   "img": "img/150.jpg",
+   "hash": "pianoroll"
+  },
+  {
+   "title": "כתב תנועה ולכידת תנועה",
+   "group": "מצפינים",
+   "img": "img/151.jpg",
+   "hash": "dance"
+  },
+  {
+   "title": "קוד QR",
+   "group": "מצפינים",
+   "img": "img/152.jpg",
+   "hash": "qr"
+  },
+  {
+   "title": "עימוד רצפים ולוגו",
+   "group": "מצפינים",
+   "img": "img/153.jpg",
+   "hash": "logo"
+  },
+  {
+   "title": "אסימונים והמילה הבאה",
+   "group": "מצפינים",
+   "img": "img/154.jpg",
+   "hash": "tokens"
+  },
+  {
+   "title": "דיאגרמת פיינמן",
+   "group": "מצפינים",
+   "img": "img/155.jpg",
+   "hash": "feynman"
+  },
+  {
+   "title": "מסלול כלי",
+   "group": "מצפינים",
+   "img": "img/156.jpg",
+   "hash": "toolpath"
+  },
+  {
+   "title": "הזוג של טוסי",
+   "group": "מדמים",
+   "img": "img/157.jpg",
+   "hash": "tusi"
+  },
+  {
+   "title": "מצולע כוחות ומודל השרשרת",
+   "group": "מדמים",
+   "img": "img/158.jpg",
+   "hash": "funicular"
+  },
+  {
+   "title": "מפת מאמצים (אלמנטים סופיים)",
+   "group": "מדמים",
+   "img": "img/159.jpg",
+   "hash": "fem"
+  },
+  {
+   "title": "תכנון גנרטיבי: אופטימיזציית צורה",
+   "group": "מדמים",
+   "img": "img/160.jpg",
+   "hash": "topopt"
+  },
+  {
+   "title": "מנהרת רוח ממוחשבת",
+   "group": "מדמים",
+   "img": "img/161.jpg",
+   "hash": "cfd"
+  },
+  {
+   "title": "מרחב פאזות",
+   "group": "מדמים",
+   "img": "img/162.jpg",
+   "hash": "lorenz"
+  },
+  {
+   "title": "מרחב־זמן של אוטומט תאי",
+   "group": "מדמים",
+   "img": "img/163.jpg",
+   "hash": "automaton"
+  },
+  {
+   "title": "הנפשת אלגוריתמים",
+   "group": "מדמים",
+   "img": "img/164.jpg",
+   "hash": "sorting"
+  },
+  {
+   "title": "מרעש לתמונה",
+   "group": "מדמים",
+   "img": "img/165.jpg",
+   "hash": "diffusion"
+  }
+ ]
+}

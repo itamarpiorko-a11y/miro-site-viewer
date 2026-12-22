@@ -1,0 +1,32 @@
+[
+  {
+    "id": "data-atlas",
+    "title": "אטלס הייצוגים החזותיים של דאטה",
+    "url": "https://itamarpiorko-a11y.github.io/data-atlas/",
+    "repo": "itamarpiorko-a11y/data-atlas",
+    "tour": {
+      "wait": 2200,
+      "steps": "[{hash:'',title:'שער',group:'פתיחה'},{hash:'index',title:'כל הדימויים',group:'פתיחה'},...__EX.map(e=>({hash:e.id,title:e.t,group:CH[e.ch].n}))]"
+    }
+  },
+  {
+    "id": "liwan-house",
+    "title": "בית הליוואן: מודל פרמטרי",
+    "url": "https://itamarpiorko-a11y.github.io/liwan-house/",
+    "repo": "itamarpiorko-a11y/liwan-house",
+    "tour": {
+      "wait": 2500,
+      "steps": [
+        { "title": "תלת-ממד", "group": "המודל", "click": "[data-v='3d']" },
+        { "title": "תוכנית", "group": "המודל", "click": "[data-v='plan']" },
+        { "title": "חתך א-א", "group": "המודל", "click": "[data-v='secA']" },
+        { "title": "חתך ב-ב", "group": "המודל", "click": "[data-v='secB']" },
+        { "title": "חזית ראשית", "group": "המודל", "click": "[data-v='front']" },
+        { "title": "חזית צד", "group": "המודל", "click": "[data-v='side']" },
+        { "title": "חזית אחורית", "group": "המודל", "click": "[data-v='back']" },
+        { "title": "שרטוט, תלת-ממד", "group": "המודל", "click": ["[data-v='3d']", "[data-m='draw']"] },
+        { "title": "טקסט ודוגמאות", "group": "מקורות ודוגמאות", "scrollFrom": "main" }
+      ]
+    }
+  }
+]

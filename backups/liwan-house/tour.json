@@ -1,0 +1,76 @@
+{
+ "id": "liwan-house",
+ "title": "בית הליוואן: מודל פרמטרי",
+ "url": "https://itamarpiorko-a11y.github.io/liwan-house/",
+ "sha": "fed293cabebe733d36cf51f52231ad05bd9138b9",
+ "date": "2026-12-22",
+ "width": 1600,
+ "height": 900,
+ "pages": [
+  {
+   "title": "תלת-ממד",
+   "group": "המודל",
+   "img": "img/001.jpg"
+  },
+  {
+   "title": "תוכנית",
+   "group": "המודל",
+   "img": "img/002.jpg"
+  },
+  {
+   "title": "חתך א-א",
+   "group": "המודל",
+   "img": "img/003.jpg"
+  },
+  {
+   "title": "חתך ב-ב",
+   "group": "המודל",
+   "img": "img/004.jpg"
+  },
+  {
+   "title": "חזית ראשית",
+   "group": "המודל",
+   "img": "img/005.jpg"
+  },
+  {
+   "title": "חזית צד",
+   "group": "המודל",
+   "img": "img/006.jpg"
+  },
+  {
+   "title": "חזית אחורית",
+   "group": "המודל",
+   "img": "img/007.jpg"
+  },
+  {
+   "title": "שרטוט, תלת-ממד",
+   "group": "המודל",
+   "img": "img/008.jpg"
+  },
+  {
+   "title": "טקסט ודוגמאות (1/5)",
+   "group": "מקורות ודוגמאות",
+   "img": "img/009.jpg"
+  },
+  {
+   "title": "טקסט ודוגמאות (2/5)",
+   "group": "מקורות ודוגמאות",
+   "img": "img/010.jpg"
+  },
+  {
+   "title": "טקסט ודוגמאות (3/5)",
+   "group": "מקורות ודוגמאות",
+   "img": "img/011.jpg"
+  },
+  {
+   "title": "טקסט ודוגמאות (4/5)",
+   "group": "מקורות ודוגמאות",
+   "img": "img/012.jpg"
+  },
+  {
+   "title": "טקסט ודוגמאות (5/5)",
+   "group": "מקורות ודוגמאות",
+   "img": "img/013.jpg"
+  }
+ ]
+}
