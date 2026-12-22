@@ -11,6 +11,11 @@ h1{flex:1;min-width:0;font-size:15px;font-weight:600;margin:0 6px;overflow:hidde
 #src{border:1px solid #c3c8d2}#src.bk{background:#fff0c2;border-color:#d9b64a}
 main{position:relative;min-height:0}main{overflow:hidden;direction:ltr}#msg{direction:rtl}iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:#fff;transform-origin:0 0}
 #msg{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:24px;background:#fff;z-index:2}#msg p{margin:0;max-width:44ch}#msg button{border:1px solid #c3c8d2;padding:0 16px}
+/* בתוך מירו: רק האתר, בלי סרגל. לשונית קטנה למעלה פותחת את הסרגל מעל האתר */
+#tab{display:none}body.clean{grid-template-rows:minmax(0,1fr)}
+body.clean header{position:absolute;top:0;left:0;right:0;z-index:5;box-shadow:0 2px 14px #0004;transform:translateY(-110%);visibility:hidden;transition:transform .15s}body.clean.open header{transform:none;visibility:visible}
+body.clean #tab{display:grid;position:absolute;z-index:6;top:0;left:50%;transform:translateX(-50%);width:46px;min-width:0;height:13px;padding:0;border-radius:0 0 8px 8px;background:#171a21;color:#fff;opacity:.3}body.clean #tab svg{width:12px;height:12px}
+body.clean #tab:hover,body.clean #tab:focus-visible,body.clean.open #tab{opacity:1}body.clean.open #tab{top:44px;height:18px}body.clean.open #tab svg{transform:rotate(180deg)}body.clean #tab.bk{background:#d9a400;opacity:.8}
 [hidden]{display:none!important}@media(max-width:480px){#src{font-size:13px;padding:0 6px}#re,#fs{display:none}}@media(max-width:400px){#hm,#nt{display:none}#pc{display:none}}#pc{min-width:52px;font-variant-numeric:tabular-nums;font-size:13px}
 </style></head><body>
 <header>
@@ -25,9 +30,10 @@ main{position:relative;min-height:0}main{overflow:hidden;direction:ltr}#msg{dire
 <a class="b" id="nt" target="_blank" rel="noopener" title="פתיחה בלשונית חדשה" aria-label="פתיחה בלשונית חדשה"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
 <button id="fs" title="מסך מלא" aria-label="מסך מלא"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
 </header>
+<button id="tab" title="סרגל כלים" aria-label="סרגל כלים" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
 <main><div id="msg" role="status"><p>טוען את האתר</p></div><iframe id="fr" title="האתר" allow="fullscreen; autoplay; xr-spatial-tracking; accelerometer; gyroscope"></iframe></main>
 <script type="module">
-// פרמטרים: u = כתובת האתר, t = כותרת, b = מזהה תיקיית הגיבוי, m=backup = להתחיל מהגיבוי
+// פרמטרים: u = כתובת האתר, t = כותרת, b = מזהה תיקיית הגיבוי, m=backup = להתחיל מהגיבוי, bar=1/0 = להציג או להסתיר את הסרגל
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);let fr=$('fr');
 let live=null;try{const u=new URL(q.get('u'));if(u.protocol==='https:'||(u.protocol==='blob:'&&u.origin===location.origin)||/^(localhost|127\.0\.0\.1)$/.test(u.hostname))live=u.href}catch{}
 const id=/^[\w-]+$/.test(q.get('b')||'')?q.get('b'):null,back=id?new URL(`backups/${id}/offline.html`,location).href:null;
@@ -37,12 +43,14 @@ const say=(t,btn,fn)=>{const m=$('msg');m.hidden=!t;m.replaceChildren();if(!t)re
 const home=()=>mode==='backup'?back+hash:live;
 // כשהאתר יושב באותו דומיין (github.io של אותו משתמש) אפשר לעקוב אחרי הניווט ולהציע אחורה/קדימה
 const here=()=>{try{const h=fr.contentWindow.location.href;return h==='about:blank'?null:h}catch{return null}};
-const ui=()=>{const h=here();$('bk').hidden=$('fw').hidden=!h;$('bk').disabled=at<1;$('fw').disabled=at>=stack.length-1;$('src').hidden=!back||!live;$('src').textContent=mode==='backup'?'גיבוי':'אתר חי';$('src').title=mode==='backup'?'מוצג הגיבוי. לחיצה עוברת לאתר החי':'מוצג האתר החי. לחיצה עוברת לגיבוי';$('src').classList.toggle('bk',mode==='backup');$('nt').href=h||home();$('nt').hidden=(home()||'').startsWith('blob:')};
+const ui=()=>{const h=here();$('bk').hidden=$('fw').hidden=!h;$('bk').disabled=at<1;$('fw').disabled=at>=stack.length-1;$('src').hidden=!back||!live;$('src').textContent=mode==='backup'?'גיבוי':'אתר חי';$('src').title=mode==='backup'?'מוצג הגיבוי. לחיצה עוברת לאתר החי':'מוצג האתר החי. לחיצה עוברת לגיבוי';$('src').classList.toggle('bk',mode==='backup');$('tab').classList.toggle('bk',mode==='backup');$('nt').href=h||home();$('nt').hidden=(home()||'').startsWith('blob:')};
 setInterval(()=>{const h=here();if(h&&h!==last){last=h;if(stack[at]!==h){stack=stack.slice(0,at+1);stack.push(h);at=stack.length-1}}ui()},300);
 const step=d=>{const n=at+d;if(n<0||n>=stack.length)return;at=n;last=stack[n];fr.contentWindow.location.replace(stack[n]);ui()};
 const alive=async()=>{if(live.startsWith('blob:'))return true;const o=new URL(live).origin===location.origin,c=new AbortController,t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(live.split('#')[0],{mode:o?'same-origin':'no-cors',cache:'no-store',signal:c.signal});return o?r.ok:true}catch{return false}finally{clearTimeout(t)}};
 // האתר מצויר ברוחב של מסך מחשב ומוקטן כך שייכנס כולו לחלון. zoom=null פירושו התאמה אוטומטית
-let zoom=null;const box=document.querySelector('main'),VW=1280,VH=720;
+let zoom=null;const box=document.querySelector('main'),VW=1440,VH=810; // חלון דפדפן רגיל ביחס 16:9, היחס שמירו קובעת לחלון מוטמע
+const bar=q.get('bar');document.body.classList.toggle('clean',bar==='0'||(bar!=='1'&&self!==top));
+$('tab').onclick=()=>$('tab').setAttribute('aria-expanded',document.body.classList.toggle('open'));
 const auto=()=>Math.min(1,box.clientWidth/VW,box.clientHeight/VH);
 function fit(){const k=zoom??auto();if(!(k>0))return;fr.style.width=box.clientWidth/k+'px';fr.style.height=box.clientHeight/k+'px';fr.style.transform=k===1?'none':`scale(${k})`;$('pc').textContent=Math.round(k*100)+'%'}
 new ResizeObserver(fit).observe(box);

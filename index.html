@@ -53,7 +53,7 @@ function card(s){const T=s.tour_,dir=`${base}backups/${s.id}/`,poster=T?dir+T.pa
   const pick=()=>T?.pages.find(p=>p.hash===start.value&&start.value),url=()=>viewUrl(s,start.value),name=()=>pick()?`${pick().title} | ${s.title}`:s.title;
   const live=el('div',{className:'r'},el('h3',{textContent:'שיטוט חי'}));if(start.length>1)live.append(el('label',{},'להתחיל מ',start));
   if(inMiro)live.append(B('הנחת חלון על הלוח',async()=>{const r=await M.placeWindow({title:name(),url:url(),poster:pick()?dir+pick().img:poster});await M.notify(r==='embed'?'החלון הונח על הלוח':'הונח כרטיס שפותח את האתר')},'p'),B('פתיחה במסך מלא',()=>show(url())));
-  else live.append(B('העתקת קוד iframe',async()=>{await copy(`<iframe src="${attr(url())}" width="1280" height="800" frameborder="0" allow="fullscreen; autoplay" allowfullscreen></iframe>`);say('הקוד הועתק. מדביקים אותו במירו דרך iFrame code')},'p'),B('צפייה באתר',()=>show(url())));
+  else live.append(B('העתקת קוד iframe',async()=>{await copy(`<iframe src="${attr(url())}" width="1440" height="810" frameborder="0" allow="fullscreen; autoplay" allowfullscreen></iframe>`);say('הקוד הועתק. מדביקים אותו במירו דרך iFrame code')},'p'),B('צפייה באתר',()=>show(url())));
   const bk=el('div',{className:'r'},el('h3',{textContent:'גיבוי'}));
   if(T&&inMiro){const gs=[...new Set(T.pages.map(p=>p.group))],g=el('select',{},el('option',{value:'*',textContent:`כל המסכים (${T.pages.length})`}),...gs.map(x=>el('option',{value:x,textContent:`${x} (${T.pages.filter(p=>p.group===x).length})`})));if(gs.length>1)bk.append(el('label',{},'מה לפרוס',g));
     bk.append(B('פריסת הגיבוי על הלוח',async()=>{let stop=false;const pages=T.pages.filter(p=>g.value==='*'||p.group===g.value);
