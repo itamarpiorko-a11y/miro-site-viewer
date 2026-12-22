@@ -9,16 +9,19 @@ button:hover:not(:disabled),a.b:hover{background:#e0e3e9}button:disabled{opacity
 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 h1{flex:1;min-width:0;font-size:15px;font-weight:600;margin:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #src{border:1px solid #c3c8d2}#src.bk{background:#fff0c2;border-color:#d9b64a}
-main{position:relative;min-height:0}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+main{position:relative;min-height:0}main{overflow:hidden;direction:ltr}#msg{direction:rtl}iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:#fff;transform-origin:0 0}
 #msg{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:24px;background:#fff;z-index:2}#msg p{margin:0;max-width:44ch}#msg button{border:1px solid #c3c8d2;padding:0 16px}
-[hidden]{display:none!important}@media(max-width:480px){#src{font-size:13px;padding:0 6px}#re{display:none}}
+[hidden]{display:none!important}@media(max-width:480px){#src{font-size:13px;padding:0 6px}#re,#fs{display:none}}@media(max-width:400px){#hm,#nt{display:none}#pc{display:none}}#pc{min-width:52px;font-variant-numeric:tabular-nums;font-size:13px}
 </style></head><body>
 <header>
 <button id="bk" title="אחורה" aria-label="אחורה"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 <button id="fw" title="קדימה" aria-label="קדימה"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button id="hm" title="לדף הפתיחה" aria-label="לדף הפתיחה"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg></button>
 <button id="re" title="רענון" aria-label="רענון"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg></button>
-<h1 id="ti"></h1><button id="src" hidden></button>
+<h1 id="ti"></h1>
+<button id="zo" title="הקטנת האתר" aria-label="הקטנת האתר"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="pc" title="התאמה לגודל החלון" aria-label="התאמה לגודל החלון"></button>
+<button id="zi" title="הגדלת האתר" aria-label="הגדלת האתר"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button id="src" hidden></button>
 <a class="b" id="nt" target="_blank" rel="noopener" title="פתיחה בלשונית חדשה" aria-label="פתיחה בלשונית חדשה"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
 <button id="fs" title="מסך מלא" aria-label="מסך מלא"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
 </header>
@@ -38,12 +41,19 @@ const ui=()=>{const h=here();$('bk').hidden=$('fw').hidden=!h;$('bk').disabled=a
 setInterval(()=>{const h=here();if(h&&h!==last){last=h;if(stack[at]!==h){stack=stack.slice(0,at+1);stack.push(h);at=stack.length-1}}ui()},300);
 const step=d=>{const n=at+d;if(n<0||n>=stack.length)return;at=n;last=stack[n];fr.contentWindow.location.replace(stack[n]);ui()};
 const alive=async()=>{if(live.startsWith('blob:'))return true;const o=new URL(live).origin===location.origin,c=new AbortController,t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(live.split('#')[0],{mode:o?'same-origin':'no-cors',cache:'no-store',signal:c.signal});return o?r.ok:true}catch{return false}finally{clearTimeout(t)}};
+// האתר מצויר ברוחב של מסך מחשב ומוקטן כך שייכנס כולו לחלון. zoom=null פירושו התאמה אוטומטית
+let zoom=null;const box=document.querySelector('main'),VW=1280,VH=720;
+const auto=()=>Math.min(1,box.clientWidth/VW,box.clientHeight/VH);
+function fit(){const k=zoom??auto();if(!(k>0))return;fr.style.width=box.clientWidth/k+'px';fr.style.height=box.clientHeight/k+'px';fr.style.transform=k===1?'none':`scale(${k})`;$('pc').textContent=Math.round(k*100)+'%'}
+new ResizeObserver(fit).observe(box);
+const zoomBy=f=>{zoom=Math.min(2,Math.max(.15,(zoom??auto())*f));fit()};
+$('zo').onclick=()=>zoomBy(1/1.15);$('zi').onclick=()=>zoomBy(1.15);$('pc').onclick=()=>{zoom=null;fit()};
 let run=0;
 async function load(){const n=++run;stack=[];at=-1;last='';
   if(mode==='live'){say('טוען את האתר');if(!live)return say('חסרה כתובת אתר תקינה.');const ok=await alive();if(n!==run)return;if(!ok){if(back){mode='backup';return load()}return say('האתר לא זמין כרגע, ואין לו גיבוי כאן.','ניסיון נוסף',load)}}
   else{say('טוען את הגיבוי. קובץ גדול עשוי לקחת כמה שניות');const r=await fetch(back,{method:'HEAD'}).catch(()=>null);if(n!==run)return;if(!r?.ok)return say('קובץ הגיבוי לא נמצא.',live?'לאתר החי':null,()=>{mode='live';load()})}
   // מסגרת חדשה בכל טעינה, כדי לא לצבור היסטוריה בחלון של מירו
-  const f=fr.cloneNode();f.onload=()=>{if(n===run)say('')};f.src=home();fr.replaceWith(f);fr=f;ui()}
+  const f=fr.cloneNode();f.onload=()=>{if(n===run)say('')};f.src=home();fr.replaceWith(f);fr=f;fit();ui()}
 $('bk').onclick=()=>step(-1);$('fw').onclick=()=>step(1);$('hm').onclick=load;$('re').onclick=()=>{try{if(here())return fr.contentWindow.location.reload()}catch{}load()};$('src').onclick=()=>{mode=mode==='live'?'backup':'live';load()};
 $('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 load();
