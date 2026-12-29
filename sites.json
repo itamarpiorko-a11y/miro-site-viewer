@@ -17,16 +17,69 @@
     "tour": {
       "wait": 2500,
       "steps": [
-        { "title": "תלת-ממד", "group": "המודל", "click": "[data-v='3d']" },
-        { "title": "תוכנית", "group": "המודל", "click": "[data-v='plan']" },
-        { "title": "חתך א-א", "group": "המודל", "click": "[data-v='secA']" },
-        { "title": "חתך ב-ב", "group": "המודל", "click": "[data-v='secB']" },
-        { "title": "חזית ראשית", "group": "המודל", "click": "[data-v='front']" },
-        { "title": "חזית צד", "group": "המודל", "click": "[data-v='side']" },
-        { "title": "חזית אחורית", "group": "המודל", "click": "[data-v='back']" },
-        { "title": "שרטוט, תלת-ממד", "group": "המודל", "click": ["[data-v='3d']", "[data-m='draw']"] },
-        { "title": "טקסט ודוגמאות", "group": "מקורות ודוגמאות", "scrollFrom": "main" }
+        {
+          "title": "תלת-ממד",
+          "group": "המודל",
+          "click": "[data-v='3d']"
+        },
+        {
+          "title": "תוכנית",
+          "group": "המודל",
+          "click": "[data-v='plan']"
+        },
+        {
+          "title": "חתך א-א",
+          "group": "המודל",
+          "click": "[data-v='secA']"
+        },
+        {
+          "title": "חתך ב-ב",
+          "group": "המודל",
+          "click": "[data-v='secB']"
+        },
+        {
+          "title": "חזית ראשית",
+          "group": "המודל",
+          "click": "[data-v='front']"
+        },
+        {
+          "title": "חזית צד",
+          "group": "המודל",
+          "click": "[data-v='side']"
+        },
+        {
+          "title": "חזית אחורית",
+          "group": "המודל",
+          "click": "[data-v='back']"
+        },
+        {
+          "title": "שרטוט, תלת-ממד",
+          "group": "המודל",
+          "click": [
+            "[data-v='3d']",
+            "[data-m='draw']"
+          ]
+        },
+        {
+          "title": "טקסט ודוגמאות",
+          "group": "מקורות ודוגמאות",
+          "scrollFrom": "main"
+        }
       ]
     }
+  },
+  {
+    "id": "keshet-3d",
+    "title": "קשת · תלת־ממד (משחק לשניים)",
+    "url": "https://itamarpiorko-a11y.github.io/miro-site-viewer/games/keshet-3d/",
+    "file": "games/keshet-3d/index.html",
+    "poster": "games/keshet-3d/poster.jpg"
+  },
+  {
+    "id": "keshet",
+    "title": "קשת · דו־קרב ניצוצות (משחק לשניים)",
+    "url": "https://itamarpiorko-a11y.github.io/miro-site-viewer/games/keshet/",
+    "file": "games/keshet/index.html",
+    "poster": "games/keshet/poster.jpg"
   }
 ]

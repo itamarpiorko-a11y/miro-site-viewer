@@ -10,7 +10,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'
 async function fromDir(d){const files=new Map();for(const p of execFileSync('git',['-C',d,'ls-files','-z'],{encoding:'utf8'}).split('\0').filter(Boolean))if(!/(^|\/)\./.test(p))files.set(p,new Uint8Array(await fs.readFile(path.join(d,p))));return{files,sha:execFileSync('git',['-C',d,'rev-parse','HEAD'],{encoding:'utf8'}).trim()}}
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
 let failed=0;
-for(const s of sites){if(ids.length&&!ids.includes(s.id))continue;
+for(const s of sites){if(!s.repo||(ids.length&&!ids.includes(s.id)))continue;
  try{
   const dir=path.join(root,'backups',s.id),old=JSON.parse(await fs.readFile(path.join(dir,'tour.json'),'utf8').catch(()=>'null'));
   const{files,sha}=local?await fromDir(path.join(local,s.repo.split('/')[1])):await fromGitHub(s.repo,{headers:process.env.GITHUB_TOKEN?{Authorization:'Bearer '+process.env.GITHUB_TOKEN}:{}});

@@ -47,7 +47,7 @@ const busy=(b,fn)=>async()=>{b.disabled=true;try{await fn()}catch(e){err(e)}fina
 const B=(t,fn,c='')=>{const b=el('button',{type:'button',textContent:t,className:c});b.onclick=busy(b,fn);return b};
 const heDate=d=>new Date(d).toLocaleDateString('he-IL');
 
-function card(s){const T=s.tour_,dir=`${base}backups/${s.id}/`,poster=T?dir+T.pages[0].img:'';
+function card(s){const T=s.tour_,dir=`${base}backups/${s.id}/`,poster=T?dir+T.pages[0].img:s.poster?base+s.poster:'';
   const start=el('select',{},el('option',{value:'',textContent:'דף הפתיחה'}));let og=null;
   T?.pages.forEach(p=>{if(!p.hash)return;if(og?.label!==p.group){og=el('optgroup',{label:p.group});start.append(og)}og.append(el('option',{value:p.hash,textContent:p.title}))});
   const pick=()=>T?.pages.find(p=>p.hash===start.value&&start.value),url=()=>viewUrl(s,start.value),name=()=>pick()?`${pick().title} | ${s.title}`:s.title;
@@ -62,13 +62,14 @@ function card(s){const T=s.tour_,dir=`${base}backups/${s.id}/`,poster=T?dir+T.pa
   if(s.repo)bk.append(B('יצירת קובץ אופליין עדכני',async()=>{const log=t=>say(t,{keep:1});log('קורא את המאגר מ-GitHub');const{files,sha}=await fromGitHub(s.repo,{log});log('אורז לקובץ אחד');const d=new Date().toISOString().slice(0,10);const{html,warnings}=await bundle({files,entry:s.entry||'index.html',siteUrl:s.url,title:s.title,sha:sha.slice(0,7),date:d,fetchExt:fetchExternal,log});
     save(new Blob([html],{type:'text/html'}),`${s.id}-offline-${d}.html`);if(warnings.length){console.warn(warnings);say(`הקובץ ירד, עם ${warnings.length} הערות: ${warnings[0]}`,{bad:1})}else say(`הקובץ ירד (${(html.length/1e6).toFixed(1)}MB)`)}));
   if(T){bk.append(el('a',{className:'btn',href:dir+'tour.pdf',download:s.id+'.pdf',textContent:'הורדת PDF להעלאה למירו'}));bk.append(B('צפייה בגיבוי השמור',()=>show(viewUrl(s,start.value,'backup'))),el('p',{className:'sub',textContent:`${T.pages.length} מסכים, גיבוי מ-${heDate(T.date)}`}))}
-  if(!s.repo&&!T)bk.append(el('p',{className:'sub',textContent:'לא הוגדר מאגר, ולכן אין גיבוי לאתר הזה.'}));
+  if(s.file)bk.append(el('a',{className:'btn',href:base+s.file,download:s.id+'.html',textContent:'הורדת הקובץ (פועל אופליין)'}),el('p',{className:'sub',textContent:'קובץ אחד שנפתח בכל דפדפן בלי אינטרנט. משחקים במקלדת, אחרי לחיצה בתוך החלון.'}));
+  if(!s.repo&&!T&&!s.file)bk.append(el('p',{className:'sub',textContent:'לא הוגדר מאגר, ולכן אין גיבוי לאתר הזה.'}));
   const bd=el('div',{className:'bd'},el('div',{},el('h2',{textContent:s.title}),el('p',{className:'sub'},el('a',{href:s.url,target:'_blank',rel:'noopener',textContent:new URL(s.url).host+new URL(s.url).pathname,dir:'ltr'}))),el('div',{className:'cols'},live,bk));
   if(s.own)bd.append(B('הסרה מהרשימה',()=>{store.set(store.get().filter(x=>x.id!==s.id));draw()},'x'));
   return el('article',{},poster?el('img',{className:'ph',src:poster,alt:'צילום מסך של '+s.title,loading:'lazy'}):el('div',{className:'ph'}),bd)}
 let shared=[];
 async function draw(){document.getElementById('list').replaceChildren(...[...shared,...store.get().map(s=>({...s,own:1}))].map(card))}
-try{shared=await(await fetch('sites.json',{cache:'no-cache'})).json();await Promise.all(shared.map(async s=>{s.tour_=await fetch(`backups/${s.id}/tour.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)}))}catch(e){err(Error('רשימת האתרים לא נטענה. הממשק צריך לרוץ משרת (GitHub Pages), ולא מפתיחה ישירה של הקובץ.'))}
+try{shared=await(await fetch('sites.json',{cache:'no-cache'})).json();await Promise.all(shared.filter(s=>!s.file).map(async s=>{s.tour_=await fetch(`backups/${s.id}/tour.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)}))}catch(e){err(Error('רשימת האתרים לא נטענה. הממשק צריך לרוץ משרת (GitHub Pages), ולא מפתיחה ישירה של הקובץ.'))}
 draw();
 document.getElementById('add').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));if(!f.url.startsWith('https://'))return say('הכתובת חייבת להתחיל ב-https',{bad:1});store.set([...store.get(),{id:'my-'+Date.now().toString(36),...f}]);e.target.reset();draw();say('האתר נוסף')};
 document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(new Blob([f],{type:'text/html'}));const v=base+'view.html?'+new URLSearchParams({u,t:f.name});inMiro?M.openModal(v):open(v,'_blank')};

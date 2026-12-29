@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קשת · דו־קרב ניצוצות</title>
+<meta name="claude:search" content="משחק ארקייד מקורי לשני שחקנים על מקלדת אחת: שתי קשתות מחזירות ניצוץ בזירה עם ירחים ובונוסים. מראה מסך ישן זוהר בארבע ערכות צבע. Two-player retro paddle arcade game.">
+<style>
+:root{--bg:#04140c;--a:#7dffb0;--b:#d8ff6a;--dim:#1f6b45}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0a0d;overflow:hidden;font-family:"Courier New",Courier,monospace}
+body{display:grid;place-items:center}
+#tube{position:relative;width:min(96vw,144vh);aspect-ratio:3/2;border-radius:5%/7%;overflow:hidden;background:var(--bg);
+ box-shadow:0 0 0 10px #17151b,0 0 0 13px #2b2832,0 0 90px color-mix(in srgb,var(--a) 22%,transparent);container-type:inline-size}
+canvas{width:100%;height:100%;display:block}
+#glass{position:absolute;inset:0;pointer-events:none;z-index:3;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.26) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.6) 100%)}
+#sweep{position:absolute;left:0;right:0;height:18%;top:-20%;pointer-events:none;z-index:3;
+ background:linear-gradient(transparent,rgba(255,255,255,.035),transparent);animation:sweep 7s linear infinite}
+@keyframes sweep{to{top:105%}}
+@media (prefers-reduced-motion:reduce){#sweep{display:none}}
+#panel{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5cqw;
+ text-align:center;color:var(--a);background:color-mix(in srgb,var(--bg) 84%,transparent);font-size:2cqw;text-shadow:0 0 .6em currentColor}
+#panel[hidden]{display:none}
+h1{margin:0;font-size:8cqw;line-height:1;letter-spacing:.12em}
+p{margin:0;line-height:1.5}
+.sub{color:var(--b)}
+#rows{display:grid;gap:.6cqw;width:56cqw}
+button{font:inherit;color:inherit;text-shadow:inherit;background:none;border:2px solid transparent;cursor:pointer;padding:.6cqw 1.6cqw}
+.row{display:flex;justify-content:space-between}
+.row.on{border-color:var(--a)}
+.row b{color:var(--b)}
+#go{border-color:var(--b);color:var(--b);font-weight:bold;padding:.9cqw 4cqw}
+.small{font-size:1.65cqw}
+</style>
+</head>
+<body>
+<div id="tube">
+ <canvas id="c" width="1440" height="960" aria-label="זירת המשחק"></canvas>
+ <div id="panel">
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <div id="rows"></div>
+  <button id="go" tabindex="-1"></button>
+  <p class="small" id="help"></p>
+ </div>
+ <div id="sweep"></div><div id="glass"></div>
+</div>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const g = $("c").getContext("2d");
+const W = 960, TOP = 24, BOT = 572, MID = (TOP + BOT) / 2, CX = W / 2;
+const R = 9, BUMP = 44, BULGE = 20, NAMES = ["שמש", "ירח"];
+
+const THEMES = [
+ {n:"זרחן ירוק", bg:"#04140c", a:"#7dffb0", b:"#d8ff6a", dim:"#1f6b45"},
+ {n:"ענבר",      bg:"#1a0c03", a:"#ffb347", b:"#ffe9a8", dim:"#7a4614"},
+ {n:"ניאון",     bg:"#12061f", a:"#ff5fc4", b:"#54f0ff", dim:"#54307d"},
+ {n:"קרח",       bg:"#0d1418", a:"#d3f1f5", b:"#ff8f70", dim:"#3f5a63"}
+];
+const MODES = [{n:"ראשון ל־7", to:7}, {n:"ראשון ל־11", to:11}, {n:"2 דקות", time:120}];
+const BONUS = {grow:"+", shrink:"−", twin:"×2", shield:"◊"};
+
+const opt = {mode:0, moons:1, bonus:1, theme:0, sound:1};
+try { Object.assign(opt, JSON.parse(localStorage.getItem("keshet") || "{}")); } catch (e) {}
+if (!THEMES[opt.theme]) opt.theme = 0;
+if (!MODES[opt.mode]) opt.mode = 0;
+const save = () => { try { localStorage.setItem("keshet", JSON.stringify(opt)); } catch (e) {} };
+
+/* ---------- sound ---------- */
+let ac = null;
+function wake() {
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch (e) {}
+}
+function tone(f, to, d, type = "square", v = .06, at = 0) {
+  if (!ac || !opt.sound) return;
+  const t = ac.currentTime + at, o = ac.createOscillator(), k = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + d);
+  k.gain.setValueAtTime(v, t); k.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(k).connect(ac.destination); o.start(t); o.stop(t + d + .02);
+}
+const sfx = {
+  bow: s => tone(210 + s * .45, 520 + s * .5, .09),
+  wall: () => tone(170, 120, .06, "triangle", .12),
+  moon: () => tone(900, 340, .12, "triangle", .1),
+  bonus: () => [0, 1, 2].forEach(i => tone(360 * (1 + i * .5), 420 * (1 + i * .5), .08, "square", .05, i * .06)),
+  goal: () => { tone(420, 55, .45, "sawtooth", .07); tone(90, 40, .4, "triangle", .12, .05); },
+  win: () => [0, 3, 7, 5, 10, 14].forEach((n, i) => tone(262 * 2 ** (n / 12), 266 * 2 ** (n / 12), .17, "square", .05, i * .11))
+};
+
+/* ---------- state ---------- */
+let state = "menu", sel = 0, bows, balls, orb, bits, score, clock, golden, wait, serveTo, spin = 0, orbIn, shake = 0, note = "", noteT = 0;
+const keys = new Set();
+
+function reset() {
+  bows = [0, 1].map(i => ({i, x: i ? W - 52 : 52, y: MID, v: 0, big: 0, small: 0, shield: false}));
+  score = [0, 0]; clock = MODES[opt.mode].time || 0; golden = false;
+  bits = []; note = ""; noteT = 0;
+  serve(Math.random() < .5 ? 0 : 1);
+}
+function serve(to) { balls = []; orb = null; orbIn = 5; wait = 1.1; serveTo = to; }
+function launch() {
+  const ang = (Math.random() * .7 + .15) * (Math.random() < .5 ? -1 : 1), sp = 390;
+  balls.push({x: CX, y: MID, vx: Math.cos(ang) * sp * (serveTo ? 1 : -1), vy: Math.sin(ang) * sp, by: serveTo ? 0 : 1, trail: []});
+}
+const half = p => 50 * (p.big > 0 ? 1.45 : 1) * (p.small > 0 ? .65 : 1);
+function burst(x, y, side, n) {
+  for (let i = 0; i < n; i++) { const a = Math.random() * 7, s = 60 + Math.random() * 260; bits.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: .5, side}); }
+}
+const say = t => { note = t; noteT = 1.6; };
+
+/* ---------- physics ---------- */
+function steer(b) { // keep the spark from bouncing vertically forever
+  const s = Math.hypot(b.vx, b.vy), m = s * .4;
+  if (Math.abs(b.vx) < m) { b.vx = (b.vx < 0 ? -1 : 1) * m; b.vy = Math.sign(b.vy || 1) * Math.sqrt(s * s - m * m); }
+}
+function circle(b, cx, cy, r) {
+  const dx = b.x - cx, dy = b.y - cy, d = Math.hypot(dx, dy) || .01;
+  if (d >= r + R) return false;
+  const nx = dx / d, ny = dy / d, dot = b.vx * nx + b.vy * ny;
+  b.x = cx + nx * (r + R); b.y = cy + ny * (r + R);
+  if (dot < 0) { b.vx -= 2 * dot * nx; b.vy -= 2 * dot * ny; steer(b); }
+  return true;
+}
+const moons = () => [0, Math.PI].map(o => ({x: CX + Math.cos(spin + o) * 105, y: MID + Math.sin(spin + o) * 105}));
+
+function moveBall(b, dt) {
+  b.x += b.vx * dt; b.y += b.vy * dt;
+  if (b.y < TOP + R) { b.y = TOP + R; b.vy = Math.abs(b.vy); sfx.wall(); }
+  if (b.y > BOT - R) { b.y = BOT - R; b.vy = -Math.abs(b.vy); sfx.wall(); }
+  if (circle(b, CX, TOP, BUMP) || circle(b, CX, BOT, BUMP)) sfx.wall();
+  if (opt.moons) for (const m of moons()) if (circle(b, m.x, m.y, 15)) { sfx.moon(); burst(b.x, b.y, 2, 5); }
+
+  for (const p of bows) {
+    const dir = p.i ? -1 : 1, h = half(p), dy = b.y - p.y;
+    if (b.vx * dir < 0 && Math.abs(dy) < h + R) {
+      const q = Math.max(-1, Math.min(1, dy / h)), face = p.x + dir * BULGE * (1 - q * q), gap = (b.x - face) * dir;
+      if (gap < R && gap > -26) {
+        const s = Math.min(980, Math.hypot(b.vx, b.vy) * 1.055), a = q * .95;
+        b.vx = Math.cos(a) * s * dir; b.vy = Math.sin(a) * s + p.v * .1;
+        b.x = face + dir * R; b.by = p.i; sfx.bow(s); burst(b.x, b.y, p.i, 7);
+      }
+    }
+    if (p.shield && b.vx * dir < 0 && (b.x - (p.i ? W - 16 : 16)) * dir < R) {
+      p.shield = false; b.vx = Math.abs(b.vx) * dir; sfx.moon(); burst(b.x, b.y, p.i, 16);
+    }
+  }
+  if (orb && Math.hypot(b.x - orb.x, b.y - orb.y) < R + 19) take(b);
+}
+function take(b) {
+  const me = bows[b.by], foe = bows[1 - b.by], k = orb.k;
+  sfx.bonus(); burst(orb.x, orb.y, b.by, 18); orb = null; orbIn = 6;
+  if (k === "grow") { me.big = 9; say("קשת גדולה"); }
+  if (k === "shrink") { foe.small = 9; say("היריב התכווץ"); }
+  if (k === "shield") { me.shield = true; say("מגן"); }
+  if (k === "twin") { balls.push({...b, vy: -b.vy || 120, trail: []}); say("ניצוץ כפול"); }
+}
+function update(dt) {
+  const hold = (...c) => c.some(k => keys.has(k)) ? 1 : 0;
+  const dirs = [hold("KeyS") - hold("KeyW"), hold("ArrowDown") - hold("ArrowUp")];
+  for (const p of bows) {
+    p.v += (dirs[p.i] * 672 - p.v) * Math.min(1, dt * 22);
+    const h = half(p); p.y += p.v * dt;
+    p.y = Math.max(TOP + h, Math.min(BOT - h, p.y));
+    p.big -= dt; p.small -= dt;
+  }
+  spin += dt * .8; noteT -= dt;
+  bits = bits.filter(q => (q.t -= dt) > 0); for (const q of bits) { q.x += q.vx * dt; q.y += q.vy * dt; }
+
+  if (wait > 0) { wait -= dt; if (wait <= 0) launch(); return; }
+
+  if (MODES[opt.mode].time && !golden) {
+    clock -= dt;
+    if (clock <= 0) { clock = 0; if (score[0] !== score[1]) return finish(); golden = true; say("נקודת זהב!"); }
+  }
+  if (opt.bonus && !orb && (orbIn -= dt) <= 0) {
+    const ks = Object.keys(BONUS);
+    orb = {k: ks[Math.random() * ks.length | 0], x: 280 + Math.random() * 400, y: TOP + 90 + Math.random() * (BOT - TOP - 180), t: 9};
+  }
+  if (orb && (orb.t -= dt) <= 0) { orb = null; orbIn = 4; }
+
+  for (const b of [...balls]) {
+    b.trail.push([b.x, b.y]); if (b.trail.length > 14) b.trail.shift();
+    const n = Math.ceil(Math.hypot(b.vx, b.vy) * dt / 5);
+    for (let i = 0; i < n; i++) moveBall(b, dt / n);
+  }
+  for (const b of balls.filter(b => b.x < -20 || b.x > W + 20)) {
+    const w = b.x < 0 ? 1 : 0; score[w]++; shake = 9; sfx.goal(); burst(w ? 8 : W - 8, b.y, w, 30);
+    balls = balls.filter(o => o !== b);
+    const to = MODES[opt.mode].to;
+    if ((to && score[w] >= to) || golden) return finish();
+    if (!balls.length) serve(1 - serveTo);
+  }
+}
+
+/* ---------- drawing ---------- */
+function draw() {
+  const T = THEMES[opt.theme], col = [T.a, T.b, T.dim];
+  g.setTransform(1.5, 0, 0, 1.5, 0, 0);
+  g.shadowBlur = 0; g.fillStyle = T.bg; g.fillRect(0, 0, W, 640);
+  if (state !== "play") shake = 0; else shake = Math.max(0, shake - .5);
+  if (shake) g.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake);
+  g.lineCap = "round"; g.lineJoin = "round";
+  const glow = (c, b) => { g.strokeStyle = g.fillStyle = g.shadowColor = c; g.shadowBlur = b; };
+
+  // arena: rails with round bumpers
+  glow(T.dim, 10); g.lineWidth = 3;
+  g.beginPath(); g.moveTo(0, TOP); g.lineTo(CX - BUMP, TOP); g.arc(CX, TOP, BUMP, Math.PI, 0, true); g.lineTo(W, TOP); g.stroke();
+  g.beginPath(); g.moveTo(0, BOT); g.lineTo(CX - BUMP, BOT); g.arc(CX, BOT, BUMP, Math.PI, 0); g.lineTo(W, BOT); g.stroke();
+  g.globalAlpha = 1;
+
+  if (opt.moons) for (const m of moons()) { glow(T.dim, 14); g.beginPath(); g.arc(m.x, m.y, 15, 0, 7); g.fill(); g.strokeStyle = T.a; g.lineWidth = 2; g.stroke(); }
+
+  for (const p of bows) {
+    const h = half(p), d = p.i ? -1 : 1;
+    glow(col[p.i], 18); g.lineWidth = 8;
+    g.beginPath(); g.moveTo(p.x, p.y - h); g.quadraticCurveTo(p.x + d * BULGE * 2, p.y, p.x, p.y + h); g.stroke();
+    g.lineWidth = 1.5; g.beginPath(); g.moveTo(p.x, p.y - h); g.lineTo(p.x - d * 8, p.y); g.lineTo(p.x, p.y + h); g.stroke();
+    if (p.shield) { g.lineWidth = 3; g.beginPath(); for (let y = TOP + 8; y < BOT - 8; y += 16) { g.moveTo(p.i ? W - 12 : 12, y); g.lineTo(p.i ? W - 20 : 20, y + 8); } g.stroke(); }
+  }
+  if (orb) {
+    glow(T.b, 16); g.lineWidth = 2; g.globalAlpha = orb.t < 2 ? .35 + .5 * Math.abs(Math.sin(orb.t * 6)) : 1;
+    g.beginPath(); for (let i = 0; i < 6; i++) g.lineTo(orb.x + Math.cos(i * Math.PI / 3 + spin) * 21, orb.y + Math.sin(i * Math.PI / 3 + spin) * 21);
+    g.closePath(); g.stroke(); text(BONUS[orb.k], orb.x, orb.y + 1, 18, "center"); g.globalAlpha = 1;
+  }
+  for (const b of balls) {
+    glow(col[b.by], 0);
+    b.trail.forEach(([x, y], i) => { g.globalAlpha = i / 30; diamond(x, y, R * (i + 3) / 17); });
+    g.globalAlpha = 1; glow(col[b.by], 22); diamond(b.x, b.y, R + 3); g.fillStyle = "#fff"; g.shadowBlur = 0; diamond(b.x, b.y, 5);
+  }
+  if (state !== "menu" && wait > 0) { glow(col[1 - serveTo], 16); diamond(CX, MID, 5 + wait * 16); }
+  for (const q of bits) { glow(q.side === 2 ? T.a : col[q.side], 0); g.globalAlpha = q.t * 2; g.fillRect(q.x, q.y, 3, 3); }
+  g.globalAlpha = 1;
+
+  // score strip: a number plus lamps
+  const to = MODES[opt.mode].to || 0;
+  for (const i of [0, 1]) {
+    glow(col[i], 12); const s = i ? -1 : 1, x = i ? W - 60 : 60;
+    text(NAMES[i], x, 607, 18, i ? "right" : "left");
+    text(String(score[i]), x + s * 72, 607, 32, "center");
+    for (let n = 0; n < to; n++) { g.globalAlpha = n < score[i] ? 1 : .2; diamond(x + s * (112 + n * 17), 606, 6); }
+    g.globalAlpha = 1;
+  }
+  glow(T.a, 8);
+  if (noteT > 0) text(note, CX, 607, 18, "center");
+  else if (golden) text("נקודת זהב", CX, 607, 18, "center");
+  else if (MODES[opt.mode].time) { const c = Math.ceil(clock); text((c / 60 | 0) + ":" + String(c % 60).padStart(2, "0"), CX, 607, 24, "center"); }
+}
+function diamond(x, y, r) { g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.fill(); }
+function text(t, x, y, size, align) { g.font = `bold ${size}px "Courier New",monospace`; g.textAlign = align; g.textBaseline = "middle"; g.fillText(t, x, y); }
+
+/* ---------- menus ---------- */
+const ROWS = [
+  ["אורך משחק", () => MODES[opt.mode].n, d => opt.mode = (opt.mode + d + 3) % 3],
+  ["ירחים (מכשולים)", () => opt.moons ? "פועל" : "כבוי", () => opt.moons ^= 1],
+  ["בונוסים", () => opt.bonus ? "פועל" : "כבוי", () => opt.bonus ^= 1],
+  ["צבע", () => THEMES[opt.theme].n, d => opt.theme = (opt.theme + d + 4) % 4],
+  ["צליל", () => opt.sound ? "פועל" : "כבוי", () => opt.sound ^= 1]
+];
+function paint() {
+  const T = THEMES[opt.theme], st = document.documentElement.style;
+  for (const k of ["bg", "a", "b", "dim"]) st.setProperty("--" + k, T[k]);
+  $("panel").hidden = state === "play"; $("rows").hidden = state !== "menu";
+  $("rows").style.display = state === "menu" ? "" : "none";
+  if (state === "menu") {
+    $("title").textContent = "קשת"; $("sub").textContent = "דו־קרב ניצוצות לשני שחקנים"; $("go").textContent = "רווח · להתחיל";
+    $("help").innerHTML = "שמש (שמאל): W / S &nbsp;|&nbsp; ירח (ימין): חצים למעלה / למטה<br>בונוסים: + קשת גדולה · − היריב מתכווץ · ×2 ניצוץ כפול · ◊ מגן<br>במשחק: רווח השהיה · C צבע · M צליל";
+    $("rows").replaceChildren(...ROWS.map((r, i) => {
+      const b = document.createElement("button"), v = document.createElement("b");
+      b.className = "row" + (i === sel ? " on" : ""); b.tabIndex = -1; b.append(r[0], v); v.textContent = "‹ " + r[1]() + " ›";
+      b.onclick = () => { sel = i; change(1); }; return b;
+    }));
+  } else if (state === "pause") {
+    $("title").textContent = "השהיה"; $("sub").textContent = `${NAMES[0]} ${score[0]} · ${NAMES[1]} ${score[1]}`; $("go").textContent = "רווח · להמשיך"; $("help").textContent = "Esc · לתפריט";
+  } else if (state === "over") {
+    const w = score[0] > score[1] ? 0 : 1;
+    $("title").textContent = "ניצחון ל" + NAMES[w]; $("sub").textContent = `${score[w]} מול ${score[1 - w]}`; $("go").textContent = "רווח · משחק חוזר"; $("help").textContent = "Esc · לתפריט";
+  }
+}
+function change(d) { wake(); ROWS[sel][2](d); save(); reset(); paint(); tone(500, 620, .05); }
+function finish() { state = "over"; sfx.win(); paint(); }
+function main() { wake(); if (state !== "pause") reset(); state = "play"; keys.clear(); paint(); }
+$("go").onclick = main;
+
+addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.code; // physical keys, so a Hebrew layout works too
+  if (/^(Arrow|Space|Enter|Key[WASD])/.test(k)) e.preventDefault();
+  if (e.repeat) return;
+  wake(); keys.add(k);
+  if (k === "KeyM") { opt.sound ^= 1; save(); paint(); }
+  if (k === "KeyC") { opt.theme = (opt.theme + 1) % 4; save(); paint(); }
+  if (k === "Space" || k === "Enter") { if (state === "play") { state = "pause"; paint(); } else main(); return; }
+  if (k === "Escape") { if (state === "play") state = "pause"; else { state = "menu"; reset(); } paint(); return; }
+  if (state === "menu") {
+    if (k === "ArrowUp" || k === "KeyW") { sel = (sel + ROWS.length - 1) % ROWS.length; paint(); }
+    if (k === "ArrowDown" || k === "KeyS") { sel = (sel + 1) % ROWS.length; paint(); }
+    if (k === "ArrowLeft" || k === "KeyA") change(1);
+    if (k === "ArrowRight" || k === "KeyD") change(-1);
+  }
+});
+addEventListener("keyup", e => keys.delete(e.code));
+addEventListener("blur", () => { keys.clear(); if (state === "play") { state = "pause"; paint(); } });
+
+/* ---------- loop ---------- */
+let last = 0, acc = 0; const STEP = 1 / 120;
+function frame(t) {
+  acc += Math.min(.05, (t - last) / 1000 || 0); last = t;
+  while (acc >= STEP) { if (state === "play") update(STEP); acc -= STEP; }
+  draw(); requestAnimationFrame(frame);
+}
+reset(); paint(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
